@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad El-Bishbieshy | Data Analyst Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== الأساسيات ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000000;
+            color: #e0e0e0;
+            line-height: 1.7;
+            direction: ltr;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== ألوان ذهبية ========== */
+        :root {
+            --gold: #C5A059;
+            --gold-light: #e0c87c;
+            --gold-dark: #9e7e3b;
+            --bg-dark: #000000;
+            --bg-card: #111111;
+            --text-muted: #aaaaaa;
+        }
+
+        /* ========== القائمة العلوية ========== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gold);
+            z-index: 1000;
+            padding: 12px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #cccccc;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--gold);
+            cursor: pointer;
+        }
+
+        /* ========== الأقسام العامة ========== */
+        section {
+            padding: 90px 0 60px;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 15px auto 0;
+        }
+
+        /* ========== Hero ========== */
+        #hero {
+            min-height: 100vh;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 80%);
+        }
+
+        #hero .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        #hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            margin-bottom: 25px;
+            font-weight: 200;
+        }
+
+        #hero .hero-description {
+            font-size: 1.1rem;
+            color: #cccccc;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.4s;
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 2rem;
+            color: var(--gold-light);
+            margin-bottom: 5px;
+        }
+
+        /* ========== About ========== */
+        #about p {
+            font-size: 1.1rem;
+            color: #cccccc;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* ========== Skills ========== */
+        .skills-grid {
+            display: flex;
+            gap: 60px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .skill-category h3 {
+            color: var(--gold);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 8px 0;
+            font-size: 1.05rem;
+            color: #dddddd;
+            border-bottom: 1px dashed #333;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-list li i {
+            color: var(--gold);
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* ========== Project Cards ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid #333;
+            padding: 35px 25px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.1);
+        }
+
+        .project-card h3 {
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .project-card ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .project-card ul li {
+            padding: 6px 0;
+            color: #cccccc;
+            font-size: 0.95rem;
+        }
+
+        .project-card ul li::before {
+            content: "▹";
+            color: var(--gold);
+            margin-right: 8px;
+        }
+
+        .project-outcome {
+            font-style: italic;
+            color: var(--gold-light);
+            border-top: 1px solid #333;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        /* صورة المشروع */
+        .project-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+            transition: border-color 0.3s, filter 0.4s;
+            filter: grayscale(30%);
+        }
+
+        .project-card:hover .project-img {
+            border-color: var(--gold);
+            filter: grayscale(0%);
+        }
+
+        /* ========== Certificates ========== */
+        .certs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cert-item {
+            background: #111;
+            padding: 20px;
+            border-left: 4px solid var(--gold);
+            border-radius: 4px;
+        }
+
+        .cert-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .cert-logo {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .cert-item .issuer {
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .cert-item .title {
+            color: #dddddd;
+            margin: 8px 0 4px;
+            font-size: 1.1rem;
+        }
+
+        .cert-item .platform {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ========== Contact ========== */
+        #contact .contact-wrapper {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        #contact h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        #contact .contact-text {
+            color: #cccccc;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        #contact .contact-info {
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        /* ========== Footer ========== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            border-top: 1px solid #222;
+            font-size: 0.9rem;
+        }
+
+        /* ========== زر العودة للأعلى ========== */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gold);
+            color: #000;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+            transition: background 0.3s;
+        }
+
+        #back-to-top:hover {
+            background: #d4b96a;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #000;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                padding: 20px;
+                border-bottom: 1px solid var(--gold);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+            }
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            .skills-grid {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- القائمة العلوية -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">M. ELBISHBIESHY</a>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#executive-dashboard">Exec. Dashboard</a></li>
+                <li><a href="#sales-target">Sales vs Target</a></li>
+                <li><a href="#branch-performance">Branch Perf.</a></li>
+                <li><a href="#customer-analytics">Customer</a></li>
+                <li><a href="#product-category">Product</a></li>
+                <li><a href="#data-model">Data Model</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero / Intro -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Muhammad El-Bishbieshy</h1>
+            <p class="subtitle">Business Data Analyst – Retail &amp; Performance Analytics</p>
+            <p class="hero-description">Turning data into clear, actionable business insights.<br>I help businesses improve performance through data-driven decisions in sales, customer behavior, and pricing.</p>
+            <div class="btn-group">
+                <a href="https://drive.google.com/file/d/1F3HYFJjerIC2TX2hxtyYT37p-Uf3BFT_/view?usp=sharing" target="_blank" class="btn"><i class="fas fa-download"></i> Download CV</a>
+                <a href="https://www.linkedin.com/in/muhammad-elbishbieshy125748/" target="_blank" class="btn"><i class="fab fa-linkedin-in"></i> LinkedIn Profile</a>
+                <a href="https://muhammad-elbishbieshy.my.canva.site/" target="_blank" class="btn"><i class="fas fa-folder-open"></i> Portfolio</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><strong>12+</strong> Years Experience</div>
+                <div class="stat-item"><strong>50+</strong> Branches</div>
+                <div class="stat-item"><strong>50+</strong> Employees Trained</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p>Results-driven Business Data Analyst with over 12 years of experience in retail analytics and performance management. Specialized in transforming complex data into clear, actionable insights that drive growth and operational efficiency. I have successfully worked on multi-branch retail environments, analyzing sales, customer behavior, and KPIs to improve overall business performance. My goal is to help organizations make faster, smarter, and more profitable decisions.</p>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Core Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Technical Skills</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-chart-bar"></i> Power BI (Advanced Dashboards & Data Modeling)</li>
+                        <li><i class="fas fa-database"></i> SQL (Data Extraction & Transformation)</li>
+                        <li><i class="fas fa-table"></i> Excel (Power Query, Power Pivot)</li>
+                        <li><i class="fas fa-calculator"></i> DAX (KPI & Measures Creation)</li>
+                        <li><i class="fas fa-broom"></i> Data Cleaning & ETL</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-briefcase"></i> Business Skills</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-bullseye"></i> KPI Design & Performance Tracking</li>
+                        <li><i class="fas fa-store"></i> Retail Analytics</li>
+                        <li><i class="fas fa-user-check"></i> Customer Behavior Analysis</li>
+                        <li><i class="fas fa-chart-line"></i> Sales Optimization</li>
+                        <li><i class="fas fa-lightbulb"></i> Business Decision Support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Dashboard -->
+    <section id="executive-dashboard">
+        <div class="container">
+            <h2 class="section-title">Executive Dashboard</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <!-- استبدل اسم الصورة بما لديك -->
+                    <img src="images/exec-dashboard.jpg" alt="Executive Dashboard" class="project-img">
+                    <h3>Executive Overview Dashboard</h3>
+                    <p style="color:#ccc; margin-bottom:20px;">A complete view of business performance across all branches.</p>
+                    <ul>
+                        <li>Total Sales vs Target</li>
+                        <li>Sales Growth Trends</li>
+                        <li>Customer Growth</li>
+                        <li>Average Basket Size</li>
+                        <li>Sales per Meter</li>
+                    </ul>
+                    <p class="project-outcome">Improved visibility of performance metrics and enabled faster decision-making across management levels.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sales Vs Target -->
+    <section id="sales-target">
+        <div class="container">
+            <h2 class="section-title">Sales vs Target</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="images/sales-target.jpg" alt="Sales vs Target" class="project-img">
+                    <h3>Target Performance Tracking</h3>
+                    <ul>
+                        <li>Monthly Sales vs Target</li>
+                        <li>Daily Sales vs Target</li>
+                        <li>Variance Analysis</li>
+                        <li>Target Achievement %</li>
+                    </ul>
+                    <p class="project-outcome">Enabled management to quickly identify gaps and take corrective actions.</p>
+                </div>
+                <div class="project-card">
+                    <img src="images/sales-target-details.jpg" alt="Dashboard KPIs" class="project-img">
+                    <h3>Dashboard Snapshots</h3>
+                    <p style="color:#ccc; margin-bottom:15px;">Example KPIs monitored:</p>
+                    <ul>
+                        <li>Current value: 80.98M (Below Target)</li>
+                        <li>Actual VS Target: 26.59%</li>
+                        <li>Daily Performance: 304.62M (Above Target)</li>
+                    </ul>
+                    <p class="project-outcome">Area & Branch slicers: Home, Clear Slicers, Division Branches, NEW, OLD, Quarter, CH</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branch Performance -->
+    <section id="branch-performance">
+        <div class="container">
+            <h2 class="section-title">Branch Performance Analysis</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="images/branch-performance.jpg" alt="Branch Performance" class="project-img">
+                    <h3>Evaluating Branch-Level Performance</h3>
+                    <ul>
+                        <li>Top 5 Branches by Sales</li>
+                        <li>Sales per Square Meter</li>
+                        <li>Target Achievement %</li>
+                        <li>Regional Performance Comparison</li>
+                    </ul>
+                    <p class="project-outcome">Helped identify underperforming branches and improve operational efficiency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Analytics -->
+    <section id="customer-analytics">
+        <div class="container">
+            <h2 class="section-title">Customer Analytics</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="images/customer-analytics.jpg" alt="Customer Analytics" class="project-img">
+                    <h3>Understanding Customer Behavior</h3>
+                    <ul>
+                        <li>Customer Growth Rate</li>
+                        <li>Basket Size Analysis</li>
+                        <li>Customer Segmentation (High / Medium / Low Value)</li>
+                        <li>Purchase Frequency</li>
+                    </ul>
+                    <p class="project-outcome">Improved customer targeting and increased average basket value.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product & Category -->
+    <section id="product-category">
+        <div class="container">
+            <h2 class="section-title">Product & Category Analysis</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="images/product-category.jpg" alt="Product Analysis" class="project-img">
+                    <h3>Analyzing Product Performance</h3>
+                    <ul>
+                        <li>Top Selling Categories</li>
+                        <li>Product Contribution to Revenue</li>
+                        <li>Category Growth</li>
+                    </ul>
+                    <p class="project-outcome">Supported better product strategy and inventory planning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Model Design -->
+    <section id="data-model">
+        <div class="container">
+            <h2 class="section-title">Data Model Design</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="images/data-model.jpg" alt="Data Model" class="project-img">
+                    <h3>Structured & Optimized Data Model</h3>
+                    <ul>
+                        <li>Star Schema Design</li>
+                        <li>Optimized Relationships</li>
+                        <li>Efficient Data Flow</li>
+                    </ul>
+                    <p style="color: var(--gold-light); margin-top:15px;">Tools: Power BI | DAX | Data Modeling</p>
+                    <p class="project-outcome">Improved report performance and data accuracy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates">
+        <div class="container">
+            <h2 class="section-title">Certificates</h2>
+            <p style="text-align:center; color:#ccc; margin-bottom:40px;">Certified in data analytics, visualization, and business intelligence through IBM and Coursera.</p>
+            <div class="certs-list">
+                <div class="cert-item">
+                    <div class="cert-header">
+                        <!-- يمكنك استخدام صورة شعار IBM حقيقية أو أيقونة -->
+                        <img src="images/ibm-logo.png" alt="IBM" class="cert-logo" onerror="this.style.display='none'">
+                        <span class="issuer">IBM</span>
+                    </div>
+                    <div class="title">Excel Basics for Data Analysis</div>
+                    <div class="platform">Coursera</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-header">
+                        <img src="images/ibm-logo.png" alt="IBM" class="cert-logo" onerror="this.style.display='none'">
+                        <span class="issuer">IBM</span>
+                    </div>
+                    <div class="title">Introduction to Data Analytics</div>
+                    <div class="platform">Coursera</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-header">
+                        <img src="images/ibm-logo.png" alt="IBM" class="cert-logo" onerror="this.style.display='none'">
+                        <span class="issuer">IBM</span>
+                    </div>
+                    <div class="title">Data Visualization with Excel & Cognos</div>
+                    <div class="platform">Coursera</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-header">
+                        <img src="images/ibm-logo.png" alt="IBM" class="cert-logo" onerror="this.style.display='none'">
+                        <span class="issuer">IBM</span>
+                    </div>
+                    <div class="title">Excel Essentials for Data Analytics</div>
+                    <div class="platform">Coursera</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-header">
+                        <i class="fas fa-certificate" style="color: var(--gold); font-size: 1.5rem;"></i>
+                        <span class="issuer">Data Analytics Essentials</span>
+                    </div>
+                    <div class="title">Muhammad EL-BishBieshy</div>
+                    <div class="platform">Verified Certificate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <h2>Ready to Work Together?</h2>
+                <p class="contact-text">Muhammad is a Business Data Analyst passionate about turning data into clear, practical decisions that drive real results. With strong experience in retail analytics, KPI design, and multi-branch performance, I focus on uncovering opportunities, improving efficiency, and helping teams make smarter decisions. I believe data should be simple, actionable, and directly tied to business impact.</p>
+                <div class="contact-info">
+                    MUHAMMAD • ELBISHBIESHY • DATA ANALYST · BUSINESS ANALYST
+                </div>
+                <div class="btn-group">
+                    <a href="https://drive.google.com/file/d/1F3HYFJjerIC2TX2hxtyYT37p-Uf3BFT_/view?usp=sharing" target="_blank" class="btn"><i class="fas fa-download"></i> Download CV</a>
+                    <a href="https://www.linkedin.com/in/muhammad-elbishbieshy125748/" target="_blank" class="btn"><i class="fab fa-linkedin-in"></i> LinkedIn Profile</a>
+                    <a href="https://muhammad-elbishbieshy.my.canva.site/" target="_blank" class="btn"><i class="fas fa-folder-open"></i> Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Muhammad El-Bishbieshy. All rights reserved.</p>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button id="back-to-top" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // تفعيل القائمة الجانبية للجوال
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        // إغلاق القائمة عند النقر على رابط (للموبايل)
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // تحديد الرابط النشط أثناء التمرير
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navItems.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+
+            // إظهار/إخفاء زر العودة للأعلى
+            const backToTop = document.getElementById('back-to-top');
+            if (window.scrollY > 500) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+
+        // العودة للأعلى عند النقر
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
